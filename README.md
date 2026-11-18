@@ -2,7 +2,7 @@
 
 Federación de Sociedades Panamericanas de Nutrición. Integramos a las sociedades de nutrición de las Américas para mejorar la salud de nuestras poblaciones.
 
-Sitio estático construido con **Astro 5** (islas de **React 19**) y **TinaCMS 2**
+Sitio estático construido con **Astro 5** (islas de **React 19**) y **TinaCMS 3**
 como CMS sobre git: el contenido son archivos versionados en `src/content/`, así
 que cada edición desde el panel es un commit.
 

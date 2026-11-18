@@ -70,7 +70,7 @@ decorativos. Si algo parece necesitar un comentario, primero renombra o extrae.
 
 ## Arquitectura
 
-**Astro 5 SSG + React 19 (islas) + TinaCMS 2 (CMS sobre git)**
+**Astro 5 SSG + React 19 (islas) + TinaCMS 3 (CMS sobre git)**
 
 El sitio se compila estático (sin adaptador SSR). Todo lo dinámico en runtime es
 una isla de React hidratada.
