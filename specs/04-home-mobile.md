@@ -124,7 +124,7 @@ Cada paso deja el sitio compilando y se puede commitear por separado.
 - [x] En 390 px, las cifras están en 2 columnas, con borde arriba y abajo, y el número mide 48 px.
 - [x] En 390 px, el botón ocupa todo el ancho y la imagen está 32 px debajo.
 - [x] La imagen tiene `alt` traducido en los 3 idiomas ("Alimentos saludables", "Healthy food", "Alimentos saudáveis").
-- [ ] Con `imageAlt` vacío en Tina, las imágenes quedan con `alt=""`. Pendiente: verificado solo en código (`tField` devuelve `""`), falta probarlo desde Tina.
+- [x] Con `imageAlt` vacío en Tina, las imágenes quedan con `alt=""`. _(Probado vaciando `imageAlt` y sus versiones EN y PT en el JSON: el build deja `alt=\"\"` en los 3 idiomas.)_
 
 **Actividades, video, noticias y transparencia**
 
@@ -140,7 +140,7 @@ Cada paso deja el sitio compilando y se puede commitear por separado.
 - [x] Desde 768 px, las capturas de la home son iguales a la línea base, salvo el `alt`.
 - [x] `npm run typecheck`, `npm run build:local` y `npm run check:standard` pasan sin errores.
 - [x] No hay dependencias nuevas ni hex fuera de `tailwind.config.mjs`.
-- [ ] `imageAlt` es editable en `/admin`, en el hero y en Sobre nosotros, con sus versiones EN y PT. Pendiente: probar con `npm run dev`; el schema y `tina-lock.json` ya tienen los campos.
+- [x] `imageAlt` es editable en `/admin`, en el hero y en Sobre nosotros, con sus versiones EN y PT. _(Con `npm run dev`, el GraphQL de Tina expone `imageAlt`, `imageAlt_en` e `imageAlt_pt`.)_
 - [x] No hay scroll horizontal en la home en 320, 360, 390, 768, 1024, 1280 y 1536 px.
 
 ## Decisiones

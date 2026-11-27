@@ -89,7 +89,7 @@ Cada paso de código deja el sitio funcionando y lleva su propio commit.
 
 - [x] En 390 y 768 px, la barra queda fija abajo al hacer scroll y muestra la fecha, el título truncado a una línea y "Inscribirme" de 52 px, que lleva a la `registerUrl` localizada.
 - [x] Desde 1024 px no hay barra.
-- [ ] Una actividad sin `registerUrl` no tiene barra y el `body` no reserva espacio. _(Revisado en el código: las 6 actividades tienen `registerUrl`.)_
+- [x] Una actividad sin `registerUrl` no tiene barra y el `body` no reserva espacio. _(Probado quitándole `registerUrl` a una actividad: sin barra y `padding-bottom: 0`; con `registerUrl`, 81 px.)_
 - [x] Al final de la página, el footer se ve completo por encima de la barra.
 - [x] El drawer, la búsqueda y el banner de cookies quedan por encima de la barra.
 - [x] En 320 px, la barra no desborda.

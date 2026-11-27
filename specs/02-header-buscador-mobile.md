@@ -138,45 +138,45 @@ Cada paso deja el sitio compilando y se puede commitear por separado.
 
 **Header**
 
-- [ ] En 390 px, el header mide 64 px, el logo 34 px y los botones de búsqueda y menú 44×44. El de menú es verde con ícono blanco.
-- [ ] En 768 px, el header mide 72 px; en 1024 y 1280, 88 px. Desde 1280 px se ve el menú de escritorio sin cambios respecto a la línea base.
-- [ ] En 390 y 820 px, al bajar más de 80 px el header se oculta, y al subir reaparece. Un movimiento de menos de 6 px no lo cambia.
-- [ ] Con `scrollY > 8`, el header tiene sombra y no tiene borde. Si se recarga la página a mitad de scroll, la sombra aparece sin necesidad de hacer scroll.
-- [ ] En 1280 px, el header no se oculta al bajar.
-- [ ] Con el drawer o el buscador abiertos, el header no se oculta.
-- [ ] Con `prefers-reduced-motion: reduce`, el header no se oculta al bajar.
-- [ ] En 390 px, el contenido de `/blog`, `/actividades` y una página legal no queda tapado por el header y mantiene el mismo espacio que en la línea base.
+- [x] En 390 px, el header mide 64 px, el logo 34 px y los botones de búsqueda y menú 44×44. El de menú es verde con ícono blanco.
+- [x] En 768 px, el header mide 72 px; en 1024 y 1280, 88 px. Desde 1280 px se ve el menú de escritorio sin cambios respecto a la línea base.
+- [x] En 390 y 820 px, al bajar más de 80 px el header se oculta, y al subir reaparece. Un movimiento de menos de 6 px no lo cambia.
+- [x] Con `scrollY > 8`, el header tiene sombra y no tiene borde. Si se recarga la página a mitad de scroll, la sombra aparece sin necesidad de hacer scroll.
+- [x] En 1280 px, el header no se oculta al bajar.
+- [x] Con el drawer o el buscador abiertos, el header no se oculta.
+- [x] Con `prefers-reduced-motion: reduce`, el header no se oculta al bajar.
+- [x] En 390 px, el contenido de `/blog`, `/actividades` y una página legal no queda tapado por el header y mantiene el mismo espacio que en la línea base.
 
 **Drawer**
 
-- [ ] En 390 px, el drawer ocupa todo el ancho; en 820 px mide 420 px, está pegado a la derecha y tiene el scrim detrás.
-- [ ] Los items miden 60 px de alto y el de la página actual lleva el punto verde y `aria-current="page"`.
-- [ ] El control de idioma muestra ES, EN y PT, marca el actual y lleva a la misma página en el otro idioma.
-- [ ] "Contáctanos" ocupa todo el ancho del drawer en 390 px y lleva a `/contacto` en el idioma actual.
-- [ ] El teléfono abre `tel:`, el correo abre `mailto:` y las redes salen de `footer.social` en botones de 44 px.
-- [ ] El drawer se cierra con `Esc`, con el botón cerrar, al tocar el scrim y al ensanchar la ventana a 1280 px.
-- [ ] Con el drawer abierto, `Tab` y `Shift+Tab` no salen del drawer. Al cerrarlo, el foco vuelve al botón de menú.
-- [ ] El drawer tiene `role="dialog"`, `aria-modal="true"` y `aria-label`.
-- [ ] Con el drawer abierto, la página de fondo no hace scroll (probado con touch en DevTools). Al cerrarlo, el scroll vuelve.
+- [x] En 390 px, el drawer ocupa todo el ancho; en 820 px mide 420 px, está pegado a la derecha y tiene el scrim detrás.
+- [x] Los items miden 60 px de alto y el de la página actual lleva el punto verde y `aria-current="page"`.
+- [x] El control de idioma muestra ES, EN y PT, marca el actual y lleva a la misma página en el otro idioma.
+- [x] "Contáctanos" ocupa todo el ancho del drawer en 390 px y lleva a `/contacto` en el idioma actual.
+- [x] El teléfono abre `tel:`, el correo abre `mailto:` y las redes salen de `footer.social` en botones de 44 px.
+- [x] El drawer se cierra con `Esc`, con el botón cerrar, al tocar el scrim y al ensanchar la ventana a 1280 px.
+- [x] Con el drawer abierto, `Tab` y `Shift+Tab` no salen del drawer. Al cerrarlo, el foco vuelve al botón de menú.
+- [x] El drawer tiene `role="dialog"`, `aria-modal="true"` y `aria-label`.
+- [x] Con el drawer abierto, la página de fondo no hace scroll (probado con touch en DevTools). Al cerrarlo, el scroll vuelve.
 
 **Buscador**
 
-- [ ] En 390 px, el botón de búsqueda abre un overlay a pantalla completa con el foco en el input.
-- [ ] En 820 y 1280 px, el botón abre el dropdown de 340 px, igual que en la línea base.
-- [ ] Con el input vacío se listan las páginas del menú. Al escribir "congreso" aparecen actividades con su etiqueta, como máximo 7.
-- [ ] Una búsqueda sin coincidencias muestra "No encontramos resultados para tu búsqueda." en el idioma de la página.
-- [ ] "Cancelar" y `Esc` cierran el overlay y vacían la búsqueda.
-- [ ] `Ctrl+K` abre el buscador en los dos tamaños.
-- [ ] "Cancelar", "Idioma" y "Síguenos en" se ven traducidos en `/en/` y `/pt/`.
+- [x] En 390 px, el botón de búsqueda abre un overlay a pantalla completa con el foco en el input.
+- [x] En 820 y 1280 px, el botón abre el dropdown de 340 px, igual que en la línea base.
+- [x] Con el input vacío se listan las páginas del menú. Al escribir "congreso" aparecen actividades con su etiqueta, como máximo 7.
+- [x] Una búsqueda sin coincidencias muestra "No encontramos resultados para tu búsqueda." en el idioma de la página.
+- [x] "Cancelar" y `Esc` cierran el overlay y vacían la búsqueda.
+- [x] `Ctrl+K` abre el buscador en los dos tamaños.
+- [x] "Cancelar", "Idioma" y "Síguenos en" se ven traducidos en `/en/` y `/pt/`.
 
 **Repo**
 
-- [ ] `npm run typecheck`, `npm run build:local` y `npm run check:standard` pasan sin errores.
-- [ ] No hay dependencias nuevas en `package.json`.
-- [ ] No hay hex en los archivos nuevos ni en los que cambian.
-- [ ] El logo, los items del menú y el CTA siguen editables en `/admin` (`data-tina-field`).
-- [ ] No hay scroll horizontal en 320, 360, 390, 768, 1024, 1280 y 1536 px, ni con el drawer o el buscador abiertos.
-- [ ] El `CLAUDE.md` dice que el header cambia en `xl` y documenta `scrollLock`, `useFocusTrap` y la excepción del scrim.
+- [x] `npm run typecheck`, `npm run build:local` y `npm run check:standard` pasan sin errores.
+- [x] No hay dependencias nuevas en `package.json`.
+- [x] No hay hex en los archivos nuevos ni en los que cambian.
+- [x] El logo, los items del menú y el CTA siguen editables en `/admin` (`data-tina-field`).
+- [x] No hay scroll horizontal en 320, 360, 390, 768, 1024, 1280 y 1536 px, ni con el drawer o el buscador abiertos.
+- [x] El `CLAUDE.md` dice que el header cambia en `xl` y documenta `scrollLock`, `useFocusTrap` y la excepción del scrim.
 
 ## Decisiones
 
