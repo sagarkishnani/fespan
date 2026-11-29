@@ -119,12 +119,12 @@ Cada paso deja el sitio compilando y se puede commitear por separado.
 - [x] En 390 px, el texto de `container-xl` empieza a 16 px del borde; en 768 px, a 24 px.
 - [x] En 390 px, los títulos con `display-xl`, `display-lg`, `display-md`, `heading-xl` y `heading-lg` miden 44, 40, 38, 34 y 30 px (`getComputedStyle`).
 - [x] Las capturas en 768, 1024, 1280 y 1536 px son idénticas a la línea base en todas las páginas salvo la home.
-- [ ] No hay scroll horizontal en ninguna de las 9 páginas en 320, 360, 390, 768, 1024, 1280 y 1536 px. Pendiente: Contacto se pasa 16 px en 320 px; viene de antes de esta spec (20 px en la línea base).
+- [x] No hay scroll horizontal en ninguna de las 9 páginas en 320, 360, 390, 768, 1024, 1280 y 1536 px. _(Contacto se pasaba 16 px en 320 px: el grid de una columna crecía al ancho mínimo de su contenido. Se corrigió con `grid-cols-[minmax(0,1fr)]`.)_
 
 **Botón y campos**
 
 - [x] En 390 px, `.btn` mide 52 px de alto; en 768 px, 56.
-- [ ] Un botón con `.btn-block` ocupa todo el ancho del contenedor en 390 px y vuelve a su ancho natural en 768. Pendiente: Tailwind no emite `.btn-block` hasta que una página la use (specs 02–10).
+- [x] Un botón con `.btn-block` ocupa todo el ancho del contenedor en 390 px y vuelve a su ancho natural en 768. _(Medido en la home: 358 px en 390 y unos 157 px en 768.)_
 - [x] En 390 px, los campos de Contacto miden 52 px con radio de 14; en 768 px, 56 con radio de 16.
 
 **Carrusel**

@@ -147,8 +147,8 @@ No hay datos nuevos en `society`. Antes de hidratar, la página se renderiza en 
 
 ### General
 
-- [ ] `touchSubtitle` es editable en `/admin`, en el hero de Miembros, con sus versiones EN y PT.
-- [ ] Con `touchSubtitle` vacío, en táctil se ve `subtitle`.
+- [x] `touchSubtitle` es editable en `/admin`, en el hero de Miembros, con sus versiones EN y PT. _(Con `npm run dev`, el GraphQL de Tina expone los 3 campos.)_
+- [x] Con `touchSubtitle` vacío, en táctil se ve `subtitle`. _(Probado vaciándolo en el JSON y emulando táctil en 390 px.)_
 - [x] `npm run typecheck`, `npm run build:local` y `npm run check:standard` pasan sin errores.
 - [x] El JS de `/miembros/` no crece más de 1 KB gzip respecto de la línea base.
 - [x] No hay dependencias nuevas ni hex fuera de `tailwind.config.mjs`.

@@ -131,8 +131,8 @@ Cada paso deja el sitio compilando y se puede commitear por separado.
 - [x] En 390 px, el hero no tiene alto mínimo y la imagen de 260 px está debajo del subtítulo, sin el botón "Conoce más".
 - [x] En 768 y 1280 px, el hero se ve como en la línea base (imagen a la derecha y botón visible).
 - [x] La imagen del hero tiene `alt="Frutas y vegetales"` en `/nosotros/`, `alt="Fruits and vegetables"` en `/en/nosotros/` y `alt="Frutas e vegetais"` en `/pt/nosotros/`.
-- [ ] Con `imageAlt` vacío en Tina, las imágenes del hero quedan con `alt=""`. Pendiente: verificado solo en código (`tField` devuelve `""`), falta probarlo desde Tina.
-- [ ] `imageAlt` es editable en `/admin`, en el hero de Nosotros, con sus versiones EN y PT. Pendiente: probar con `npm run dev`; el schema y `tina-lock.json` ya tienen los campos.
+- [x] Con `imageAlt` vacío en Tina, las imágenes del hero quedan con `alt=""`. _(Probado vaciando `imageAlt` y sus versiones EN y PT en el JSON: el build deja `alt=\"\"` en los 3 idiomas.)_
+- [x] `imageAlt` es editable en `/admin`, en el hero de Nosotros, con sus versiones EN y PT. _(Con `npm run dev`, el GraphQL de Tina expone `imageAlt`, `imageAlt_en` e `imageAlt_pt`.)_
 
 **Intro y valores**
 
