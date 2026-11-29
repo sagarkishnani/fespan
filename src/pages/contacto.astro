@@ -22,8 +22,8 @@ const seo = seoOf(data.contactPage.seo, locale);
     <ContactChannels {...sectionProps} client:tina />
   </section>
   {mapEmbedUrl && (
-    <section class="container-xl pb-20 lg:pb-[120px]">
-      <div data-reveal class="h-[360px] overflow-hidden rounded-4xl bg-surface-media lg:h-[480px] lg:rounded-5xl">
+    <section class="container-xl pb-16 pt-8 md:pb-20 md:pt-0 lg:pb-[120px]">
+      <div data-reveal class="h-[300px] overflow-hidden rounded-2xl bg-surface-media md:h-[360px] md:rounded-4xl lg:h-[480px] lg:rounded-5xl">
         <iframe title="Mapa FESPAN" src={mapEmbedUrl} class="block h-full w-full border-0 saturate-[.85]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
