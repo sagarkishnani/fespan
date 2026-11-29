@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostArticle from "../../components/blog/PostArticle";
-import ShareBar from "../../components/blog/ShareBar";
+import ShareBar from "../../components/blog/ShareBar.astro";
 import RelatedPosts from "../../components/blog/RelatedPosts";
 import client from "../../../tina/__generated__/client";
 import { pageLocale } from "../../lib/pageLocale";
@@ -30,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 <BaseLayout title={`${title} — FESPAN`} description={tField(post, "excerpt", locale)} image={post.coverImage ?? undefined}>
   <PostArticle query={query} variables={variables} data={data} locale={locale} client:tina>
-    <ShareBar url={canonical} title={title} locale={locale} client:visible />
+    <ShareBar url={canonical} title={title} locale={locale} />
   </PostArticle>
   {related.length > 0 && (
     <RelatedPosts
