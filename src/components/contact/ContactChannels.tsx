@@ -19,7 +19,7 @@ export default function ContactChannels({ query, variables, data: initialData, l
   const channels = (data?.contactPage?.channels || []).filter(Boolean);
 
   return (
-    <div className="order-first flex flex-col gap-2.5 md:order-none md:gap-4">
+    <div className="flex flex-col gap-2.5 md:gap-4 lg:col-start-2 lg:row-start-1">
       {channels.map((channel: any, i: number) => {
         const text = tField(channel, "text", locale);
         const href = channelHref(channel.icon, text);

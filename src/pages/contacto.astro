@@ -16,10 +16,10 @@ const seo = seoOf(data.contactPage.seo, locale);
 <BaseLayout title={seo.title} description={seo.description}>
   <ContactHero {...sectionProps} client:tina />
   <section class="container-xl grid grid-cols-[minmax(0,1fr)] items-start gap-8 pt-6 md:gap-12 md:py-20 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:pb-[100px] lg:pt-[110px]">
-    <div data-reveal class="rounded-2xl bg-surface-raised px-5 py-6 md:rounded-4xl md:p-12">
+    <ContactChannels {...sectionProps} client:tina />
+    <div data-reveal class="rounded-2xl bg-surface-raised px-5 py-6 md:rounded-4xl md:p-12 lg:col-start-1 lg:row-start-1">
       <DynamicForm formSlug="contacto" />
     </div>
-    <ContactChannels {...sectionProps} client:tina />
   </section>
   {mapEmbedUrl && (
     <section class="container-xl pb-16 pt-8 md:pb-20 md:pt-0 lg:pb-[120px]">
