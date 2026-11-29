@@ -351,7 +351,7 @@ function ContactSubmitButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`flex h-14 items-center justify-center rounded-full px-8 text-body-base font-medium text-white transition-colors lg:text-[18px] ${
+      className={`flex h-[52px] w-full items-center justify-center rounded-full px-8 md:h-14 md:w-auto text-body-base font-medium text-white transition-colors lg:text-[18px] ${
         disabled ? "cursor-not-allowed bg-brand-primary/60" : "bg-brand-primary hover:bg-brand-primary-dark"
       }`}
     >
@@ -929,10 +929,13 @@ export default function DynamicFormReact({ query, variables, data: initialData, 
           .df-grid-${formId} .df-third { grid-column: span 6; }
           .df-grid-${formId} { gap: 14px; }
         }
+        @media (max-width: 767px) {
+          .df-grid-${formId} { gap: 16px; }
+        }
       `}</style>
 
       {!hideHeader && L(formConfig, "formTitle") && (
-        <div className="mb-8">
+        <div className="mb-5 md:mb-8">
           <h2 className="text-heading-sm text-content" data-tina-field={tinaField(formConfig, "formTitle")}>
             {L(formConfig, "formTitle")}
           </h2>
