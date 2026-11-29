@@ -60,7 +60,7 @@ export default function SearchOverlay({ open, onClose, locale, pages }: Props) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("search.placeholder", locale)}
-            className="h-[46px] w-full rounded-xl border-2 border-brand-primary-light pl-10 pr-3 text-body-md text-content outline-none placeholder:text-content-muted [&::-webkit-search-cancel-button]:appearance-none"
+            className="h-[46px] w-full rounded-xl border-2 border-brand-primary-light pl-10 pr-3 text-body-md text-content outline-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-content-muted [&::-webkit-search-cancel-button]:appearance-none"
           />
         </div>
         <button type="button" onClick={onClose} className="h-11 px-1 text-body-md font-medium text-brand-primary">

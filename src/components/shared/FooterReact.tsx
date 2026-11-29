@@ -7,6 +7,9 @@ import { t } from "../../i18n/ui";
 import SocialLinks from "./SocialLinks";
 import { ChevronDownIcon } from "./icons";
 
+const TWNSTUDIOS_CREDIT_URL =
+  "https://twnstudios.com/?utm_source=fespan&utm_medium=referral&utm_campaign=client_portfolio";
+
 interface Props {
   query: string;
   variables: object;
@@ -92,11 +95,20 @@ export default function FooterReact({ query, variables, data: initialData, local
         </div>
 
         <div className="mt-7 flex flex-col gap-2.5 border-t border-line pt-5 text-caption-sm text-content-muted md:flex-row md:items-center md:justify-between md:gap-6 md:pt-7">
-          <span data-tina-field={tinaField(footer, "legal")}>{tField(footer, "legal", locale)}</span>
-          <span className="flex shrink-0 items-center gap-2">
+          <p data-tina-field={tinaField(footer, "legal")}>
+            © {new Date().getFullYear()} {tField(footer, "legal", locale)}
+          </p>
+          <p className="flex shrink-0 items-center gap-1.5">
             {t("footer.developedBy", locale)}
-            <span className="text-[20px] font-light tracking-[0.02em] text-content-faint">TWINSTUDIOS</span>
-          </span>
+            <a
+              href={TWNSTUDIOS_CREDIT_URL}
+              target="_blank"
+              rel="noopener"
+              className="opacity-80 transition-opacity duration-300 motion-reduce:transition-none can-hover:hover:opacity-100"
+            >
+              <img src={mediaUrl("/images/twnstudios-logo.svg")} alt="TWNSTUDIOS" width={980} height={117} className="h-3 w-auto" />
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -61,7 +61,7 @@ export default function SiteSearch({ locale, open, expanded, buttonRef, onToggle
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("search.placeholder", locale)}
-            className="h-12 w-full rounded-lg border-2 border-brand-primary-light px-3.5 text-body-md text-content outline-none"
+            className="h-12 w-full rounded-lg border-2 border-brand-primary-light px-3.5 text-body-md text-content outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
           />
           <div className="mt-2.5 flex flex-col border-t border-line pt-1.5">
             {results.map((result) => (
