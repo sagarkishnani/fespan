@@ -86,8 +86,9 @@ Cada sección alimentada por el CMS son dos archivos:
   `useTina()`, que es lo que habilita la edición visual en el panel.
 
 Las secciones estáticas usan `client:tina` (en producción no cargan React);
-solo hidratan en el navegador el header, el video de la home, los listados con
-filtros (blog, conocimiento, miembros), el formulario y el botón de compartir.
+solo hidratan en el navegador el header, el video de la home, los carruseles, los listados con
+filtros (blog, conocimiento, miembros), el formulario, el botón de compartir y el
+footer (`client:visible`, por el acordeón).
 Las animaciones de entrada son `data-reveal` + un script vanilla en
 `BaseLayout` (y `data-count` para los contadores).
 
@@ -164,6 +165,64 @@ un CSS que nadie importa no se bundlea y no llega al sitio.
 
 Iconos: `react-icons` (Font Awesome 6, `react-icons/fa6`).
 
+**Tramos**: móvil `< md` (menos de 768 px, referencia mobile), tablet
+`md`–`lg` (768–1023 px, bloques de desktop en 2 columnas) y desktop `≥ lg`
+(1024 px o más, referencia desktop). Los carruseles pasan a desktop en `lg`.
+El header pasa a desktop en `xl` (1280 px): entre 1024 y 1279 px no entran los
+seis enlaces, el buscador, el idioma y el CTA.
+
+**Header**: 64 px por debajo de `md`, 72 en `md` y 88 desde `lg`. Por debajo
+de `xl` se oculta al bajar (`hooks/useHeaderVisibility.ts`) y el menú es
+`shared/MobileDrawer.tsx`; por debajo de `md` la búsqueda abre
+`shared/SearchOverlay.tsx`, y desde `md`, el dropdown de `SiteSearch`. Ambos
+filtran con `hooks/useSiteSearch.ts`. El drawer y el overlay son hermanos del
+`<header>`, nunca hijos: el `transform` que lo oculta volvería relativos a sus
+hijos `fixed`.
+
+**Barra fija inferior** (detalle de actividad, por debajo de `lg`): un elemento
+con `data-mobile-bottom-bar`, `fixed`, `z-50` (debajo del header, los paneles
+modales y el banner de cookies) y `lg:hidden`. El `body` reserva su alto con
+`body:has([data-mobile-bottom-bar])` en `global.css`; si cambia el alto de la
+barra, actualiza ese `padding-bottom`. Va fuera de todo `data-reveal`: un
+ancestro con `transform` rompe el `position: fixed`. Solo CSS, sin isla.
+
+**Paneles modales** (drawer, overlay y lo que venga): bloquean el scroll con
+`lockScroll`/`unlockScroll` de `utils/scrollLock.ts`, que fija `overflow` en
+`html` y detiene Lenis (`BaseLayout` expone la instancia en `window.lenis`;
+sin eso la rueda sigue moviendo la página). `unlockScroll` es idempotente:
+llámalo en el cleanup del efecto. La raíz del panel lleva `data-lenis-prevent`:
+Lenis detenido bloquea la rueda y el touch, también dentro del panel. El foco se atrapa con
+`hooks/useFocusTrap.ts` y vuelve al botón que abrió el panel al cerrarlo.
+
+**Gutter**: `container-xl/lg/md` usan `px-4 md:px-6` (16 px en móvil, 24 desde
+`md`). Lo que sangra hasta el borde usa el mismo valor en negativo
+(`-mx-4 md:-mx-6`).
+
+**Títulos**: `display-xl`, `display-lg`, `display-md`, `heading-xl` y
+`heading-lg` son `clamp()` cuyo mínimo (44, 40, 38, 34 y 30 px) solo actúa por
+debajo de ~550 px. Un título usa un solo token: no cambies de clase por
+breakpoint.
+
+**Botones**: `.btn` mide 52 px en móvil y 56 desde `md`. `.btn-block` lo lleva
+a ancho completo solo en móvil; úsalo donde el diseño mobile pida el botón a
+todo el ancho, no por defecto. Tailwind solo emite la clase cuando algún
+archivo la usa.
+
+**Carrusel**: toda fila deslizable usa `shared/Carousel.tsx` (Embla vía
+`hooks/useSlider.ts`), nunca un `snap-x` hecho a mano. Recibe las tarjetas como
+`children`, el ancho móvil en `slideClassName` (p. ej. `w-[300px]`), la grilla
+desde `lg` en `gridClassName` y un `label` traducido con `t()`. Embla está
+activo por debajo de `lg`; desde `lg` es grilla sin arrastre. Sin flechas,
+puntos ni autoplay. La isla que lo use se hidrata con `client:visible`, no
+`client:tina`.
+
+**Acordeón** (columnas del footer, por debajo de `md`): el estado cerrado sale
+de CSS (`max-md:grid-rows-[0fr]` + `max-md:invisible`), así no hay grupos
+abiertos antes de hidratar y `Tab` no entra en uno cerrado. El título es un
+`<button>` `md:hidden` con `aria-expanded`/`aria-controls` y, desde `md`, un
+`<span>` aparte: así no queda un `aria-expanded` falso. Un solo grupo abierto
+a la vez y todos cerrados al cargar.
+
 **Tema: light.** Los componentes NO escriben colores: piden tokens
 semánticos, y por eso el tema se puede cambiar sin tocar una sola clase.
 
@@ -198,7 +257,8 @@ decorativo). Si cambias uno, vuelve a medir.
 **Nunca escribas `text-white/65` ni `bg-white/5`**: asumen fondo oscuro y rompen
 el tema. Las únicas excepciones legítimas son los bloques con fondo oscuro fijo
 (el scrim del hero sobre una foto, el degradado de marca del CTA) y el texto
-sobre `bg-brand-primary`.
+sobre `bg-brand-primary`. El scrim de los paneles modales usa `bg-content/40`:
+siempre va sobre la página, así que también es una excepción.
 
 Para "texto en color de marca" usa `text-accent`, **no** `text-brand-primary-light`:
 sobre fondo claro ese tono es ilegible.
@@ -214,8 +274,10 @@ países sin sociedad en el mapa), `brand-primary-lightest` (`#E6F5EC`).
 **Tipografías**: Outfit (títulos), Outfit (cuerpo),
 Space Mono (acentos técnicos). La escala está como utilidades de Tailwind
 (`display-xl` → `caption-sm`). `body-base` (17px), `subtitle-xs` (19px) y
-`caption-md` (14px) solo fijan el tamaño: heredan interlineado y peso. No uses
-`text-[Npx]` para un tamaño que ya tiene token.
+`caption-md` (14px) solo fijan el tamaño: heredan interlineado y peso.
+`eyebrow` (14px) y `overline` (13px, etiquetas de los paneles) llevan el
+tracking de 0.1em; se combinan con `uppercase`. No uses `text-[Npx]` para un
+tamaño que ya tiene token.
 
 **Controles**: `h-control-sm` (46px, botones de ícono y `.btn-sm`) y
 `h-control-lg` (60px, `.btn-lg`).
