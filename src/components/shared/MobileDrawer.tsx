@@ -8,6 +8,7 @@ import useFocusTrap from "../../hooks/useFocusTrap";
 import { CloseIcon } from "./icons";
 import { MobileLangSwitcher } from "./LangSwitcher";
 import SocialLinks from "./SocialLinks";
+import ContactLinks from "./ContactLinks";
 
 interface Props {
   open: boolean;
@@ -46,7 +47,6 @@ export default function MobileDrawer({ open, onClose, nav, footer, locale, curre
 
   const links = (nav?.links || []).filter(Boolean);
   const ctaLabel = tField(nav?.cta, "label", locale);
-  const phoneHref = `tel:${(footer?.phone || "").replace(/[^\d+]/g, "")}`;
 
   return (
     <>
@@ -111,22 +111,7 @@ export default function MobileDrawer({ open, onClose, nav, footer, locale, curre
               {ctaLabel}
             </a>
           )}
-          {(footer?.phone || footer?.email) && (
-            <div className="flex flex-col gap-1 text-body-sm">
-              {footer?.phone && (
-                <a href={phoneHref} className="flex min-h-11 items-center gap-2.5 text-accent hover:text-brand-primary">
-                  <img src="/images/iconos/telefono.svg" alt="" className="h-[18px] w-[18px]" />
-                  {footer.phone}
-                </a>
-              )}
-              {footer?.email && (
-                <a href={`mailto:${footer.email}`} className="flex min-h-11 items-center gap-2.5 break-all text-accent hover:text-brand-primary">
-                  <img src="/images/iconos/correo.svg" alt="" className="h-[18px] w-[18px]" />
-                  {footer.email}
-                </a>
-              )}
-            </div>
-          )}
+          <ContactLinks contacts={footer?.contacts} locale={locale} variant="drawer" />
           {footer?.social?.length > 0 && (
             <div className="flex items-center gap-2.5 border-t border-line pt-4">
               <span className="mr-auto text-caption-md text-content-muted">{t("nav.follow", locale)}</span>

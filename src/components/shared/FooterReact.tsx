@@ -5,6 +5,7 @@ import { mediaUrl } from "../../utils/mediaUrl";
 import type { Locale } from "../../i18n/config";
 import { t } from "../../i18n/ui";
 import SocialLinks from "./SocialLinks";
+import ContactLinks from "./ContactLinks";
 import { ChevronDownIcon } from "./icons";
 
 const TWNSTUDIOS_CREDIT_URL =
@@ -23,7 +24,6 @@ export default function FooterReact({ query, variables, data: initialData, local
   const footer = data?.global?.footer;
   const columns = (footer?.columns || []).filter(Boolean);
   const [openColumn, setOpenColumn] = useState<number | null>(null);
-  const phoneHref = `tel:${(footer?.phone || "").replace(/[^\d+]/g, "")}`;
 
   return (
     <footer className="bg-surface-raised pb-8 pt-12 md:pb-10 md:pt-20">
@@ -74,18 +74,7 @@ export default function FooterReact({ query, variables, data: initialData, local
             <span className="max-w-[260px] text-caption-md leading-normal text-content-muted" data-tina-field={tinaField(footer, "helpText")}>
               {tField(footer, "helpText", locale)}
             </span>
-            {footer?.phone && (
-              <a href={phoneHref} className="flex items-center gap-3 text-accent hover:text-brand-primary max-md:min-h-11 max-md:text-body-md md:mt-3.5 md:text-body-sm">
-                <img src="/images/iconos/telefono.svg" alt="" className="h-5 w-5" loading="lazy" />
-                {footer.phone}
-              </a>
-            )}
-            {footer?.email && (
-              <a href={`mailto:${footer.email}`} className="flex items-center gap-3 break-all text-accent hover:text-brand-primary max-md:min-h-11 max-md:text-body-md md:text-body-sm">
-                <img src="/images/iconos/correo.svg" alt="" className="h-5 w-5" loading="lazy" />
-                {footer.email}
-              </a>
-            )}
+            <ContactLinks contacts={footer?.contacts} locale={locale} variant="footer" />
           </div>
         </div>
 

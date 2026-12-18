@@ -155,8 +155,22 @@
     "helpText": "Comunícate con nosotros a través de nuestros canales de atención",
     "helpText_en": "Get in touch with us through our support channels",
     "helpText_pt": "Fale conosco por meio de nossos canais de atendimento",
-    "phone": "(51) 979 900 749",
-    "email": "presidenta@fespan.org",
+    "contacts": [
+      {
+        "label": "Secretaría",
+        "label_en": "Secretariat",
+        "label_pt": "Secretaria",
+        "phone": "+51 9XXXXX",
+        "email": "secretaria@fespan.org"
+      },
+      {
+        "label": "Presidencia",
+        "label_en": "Presidency",
+        "label_pt": "Presidência",
+        "phone": "+51 979 900 749",
+        "email": "presidenta@fespan.org"
+      }
+    ],
     "social": [
       {
         "network": "facebook",

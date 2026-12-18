@@ -60,8 +60,18 @@ export const globalCollection: Collection = {
         },
         ...text("helpTitle", "Título de ayuda"),
         ...longText("helpText", "Texto de ayuda"),
-        { name: "phone", label: "Teléfono", type: "string" },
-        { name: "email", label: "Correo", type: "string" },
+        {
+          type: "object",
+          name: "contacts",
+          label: "Contactos",
+          list: true,
+          ui: { itemProps: (item) => ({ label: item?.label || "Contacto" }) },
+          fields: [
+            ...text("label", "Etiqueta"),
+            { name: "phone", label: "Teléfono", type: "string" },
+            { name: "email", label: "Correo", type: "string" },
+          ],
+        },
         {
           type: "object",
           name: "social",
