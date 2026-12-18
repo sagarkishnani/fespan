@@ -4,17 +4,14 @@ import { mediaUrl } from "../../utils/mediaUrl";
 import { t } from "../../i18n/ui";
 import { DownloadIcon } from "../shared/icons";
 import { revealDelay, type TinaSectionProps } from "../../lib/tinaProps";
-import AllyMarquee from "../shared/AllyMarquee";
 
 export default function AboutTransparency({ query, variables, data: initialData, locale }: TinaSectionProps) {
   const { data } = useTina({ query, variables, data: initialData });
   const documents = data?.about?.documents;
-  const allies = data?.about?.allies;
   const docItems = (documents?.items || []).filter(Boolean);
-  const allyItems = (allies?.items || []).filter(Boolean);
 
   return (
-    <section className="section overflow-hidden bg-surface-raised max-md:py-16">
+    <section className="section bg-surface-raised max-md:py-16">
       <div className="container-xl">
         {documents && (
           <>
@@ -37,14 +34,7 @@ export default function AboutTransparency({ query, variables, data: initialData,
             </div>
           </>
         )}
-        {allies && (
-          <>
-            <h3 data-reveal className="mt-14 text-heading-sm md:mt-24" data-tina-field={tinaField(allies, "title")}>{tField(allies, "title", locale)}</h3>
-            <p data-reveal className="mb-9 mt-3 text-body-lg text-content-muted" data-tina-field={tinaField(allies, "text")}>{tField(allies, "text", locale)}</p>
-          </>
-        )}
       </div>
-      <AllyMarquee items={allyItems} />
     </section>
   );
 }

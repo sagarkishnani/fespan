@@ -4,7 +4,7 @@ function AllyTile({ ally }: { ally: any }) {
   const content = ally.logo ? (
     <img src={mediaUrl(ally.logo)} alt={ally.name || ""} loading="lazy" className="max-h-12 max-w-[120px] object-contain md:max-h-16 md:max-w-[180px]" />
   ) : (
-    <span>{ally.name}</span>
+    <span className="px-3 text-center">{ally.name}</span>
   );
   const className = `flex h-20 w-40 shrink-0 items-center justify-center rounded-xl bg-surface md:h-[120px] md:w-[260px] md:rounded-[20px] text-body-sm tracking-[0.06em] text-content-muted ${
     ally.logo ? "border border-line" : "border-[1.5px] border-dashed border-line-strong"

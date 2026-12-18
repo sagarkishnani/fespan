@@ -112,6 +112,41 @@
       "url": "/legal/politica-de-patrocinios"
     }
   },
+  "allies": {
+    "title": "Alianzas",
+    "title_en": "Partnerships",
+    "title_pt": "Alianças",
+    "text": "Instituciones con las que FESPAN colabora",
+    "text_en": "Institutions FESPAN works with",
+    "text_pt": "Instituições com as quais a FESPAN colabora",
+    "items": [
+      {
+        "name": "FINUT",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "RIN22",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Instituto Dr. Figueredo (Paraguay)",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Red San Marcos",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "UNIFE",
+        "logo": "",
+        "url": ""
+      }
+    ]
+  },
   "seo": {
     "title": "FESPAN — Federación de Sociedades Panamericanas de Nutrición",
     "title_en": "FESPAN — Federation of Pan American Nutrition Societies",

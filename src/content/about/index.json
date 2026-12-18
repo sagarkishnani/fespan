@@ -288,46 +288,6 @@
       }
     ]
   },
-  "allies": {
-    "title": "Alianzas",
-    "title_en": "Partnerships",
-    "title_pt": "Alianças",
-    "text": "Organismos y federaciones con las que FESPAN colabora",
-    "text_en": "Organizations and federations FESPAN works with",
-    "text_pt": "Organismos e federações com os quais a FESPAN colabora",
-    "items": [
-      {
-        "name": "[LOGO 1]",
-        "logo": "",
-        "url": ""
-      },
-      {
-        "name": "[LOGO 2]",
-        "logo": "",
-        "url": ""
-      },
-      {
-        "name": "[LOGO 3]",
-        "logo": "",
-        "url": ""
-      },
-      {
-        "name": "[LOGO 4]",
-        "logo": "",
-        "url": ""
-      },
-      {
-        "name": "[LOGO 5]",
-        "logo": "",
-        "url": ""
-      },
-      {
-        "name": "[LOGO 6]",
-        "logo": "",
-        "url": ""
-      }
-    ]
-  },
   "seo": {
     "title": "Nosotros — FESPAN",
     "title_en": "About us — FESPAN",

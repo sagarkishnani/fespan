@@ -5,6 +5,7 @@ import HomeAbout from "../components/home/HomeAbout";
 import HomeActivities from "../components/home/HomeActivities";
 import HomeVideo from "../components/home/HomeVideo";
 import HomeNews from "../components/home/HomeNews";
+import HomeAllies from "../components/home/HomeAllies";
 import client from "../../tina/__generated__/client";
 import { pageLocale, seoOf } from "../lib/pageLocale";
 import { nodesOf, sortByDateDesc, sortByOrder, toActivityCard, toPostCard } from "../lib/viewModels";
@@ -29,4 +30,5 @@ const seo = seoOf(data.home.seo, locale);
   <HomeActivities {...sectionProps} activities={activities} client:visible />
   <HomeVideo {...sectionProps} client:visible />
   <HomeNews {...sectionProps} posts={posts} client:tina />
+  <HomeAllies {...sectionProps} client:tina />
 </BaseLayout>

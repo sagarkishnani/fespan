@@ -133,27 +133,6 @@ export const aboutCollection: Collection = {
         },
       ],
     },
-    {
-      type: "object",
-      name: "allies",
-      label: "Alianzas",
-      fields: [
-        ...text("title", "Título"),
-        ...longText("text", "Texto"),
-        {
-          type: "object",
-          name: "items",
-          label: "Organizaciones",
-          list: true,
-          ui: { itemProps: (item) => ({ label: item?.name || "Organización" }) },
-          fields: [
-            { name: "name", label: "Nombre", type: "string" },
-            { name: "logo", label: "Logo", type: "image" },
-            { name: "url", label: "Sitio web", type: "string" },
-          ],
-        },
-      ],
-    },
     seoObject(),
   ],
 };
