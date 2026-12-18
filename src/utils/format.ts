@@ -31,3 +31,7 @@ export function normalizeForSearch(value: string | null | undefined): string {
 export function hostOf(url: string | null | undefined): string {
   return (url || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
 }
+
+export function twoDigitOrdinal(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}

@@ -69,6 +69,61 @@
       }
     ]
   },
+  "principles": {
+    "title": "Nuestros valores",
+    "title_en": "Our values",
+    "title_pt": "Nossos valores",
+    "items": [
+      {
+        "title": "Excelencia científica",
+        "title_en": "Scientific excellence",
+        "title_pt": "Excelência científica",
+        "text": "Promovemos el rigor académico, la calidad de la investigación y la generación, actualización y difusión de conocimiento sustentado en evidencia científica.",
+        "text_en": "We promote academic rigor, high-quality research and the generation, updating and dissemination of knowledge grounded in scientific evidence.",
+        "text_pt": "Promovemos o rigor acadêmico, a qualidade da pesquisa e a geração, atualização e difusão de conhecimento fundamentado em evidências científicas."
+      },
+      {
+        "title": "Cooperación y solidaridad regional",
+        "title_en": "Regional cooperation and solidarity",
+        "title_pt": "Cooperação e solidariedade regional",
+        "text": "Fomentamos la colaboración, el intercambio de experiencias y la integración entre las sociedades científicas, instituciones académicas y profesionales de los países de las Américas, reconociendo la diversidad de sus contextos y realidades.",
+        "text_en": "We foster collaboration, the exchange of experiences and integration among the scientific societies, academic institutions and professionals of the countries of the Americas, recognizing the diversity of their contexts and realities.",
+        "text_pt": "Fomentamos a colaboração, o intercâmbio de experiências e a integração entre as sociedades científicas, instituições acadêmicas e profissionais dos países das Américas, reconhecendo a diversidade de seus contextos e realidades."
+      },
+      {
+        "title": "Integridad y ética",
+        "title_en": "Integrity and ethics",
+        "title_pt": "Integridade e ética",
+        "text": "Actuamos con transparencia, responsabilidad, honestidad intelectual e independencia científica, preservando la autonomía institucional y el compromiso con el interés público.",
+        "text_en": "We act with transparency, accountability, intellectual honesty and scientific independence, preserving institutional autonomy and our commitment to the public interest.",
+        "text_pt": "Atuamos com transparência, responsabilidade, honestidade intelectual e independência científica, preservando a autonomia institucional e o compromisso com o interesse público."
+      },
+      {
+        "title": "Innovación y pensamiento crítico",
+        "title_en": "Innovation and critical thinking",
+        "title_pt": "Inovação e pensamento crítico",
+        "text": "Impulsamos nuevas perspectivas, soluciones y enfoques interdisciplinarios que contribuyan a responder a los desafíos actuales y emergentes de la nutrición y la alimentación.",
+        "text_en": "We drive new perspectives, solutions and interdisciplinary approaches that help respond to the current and emerging challenges of nutrition and food.",
+        "text_pt": "Impulsionamos novas perspectivas, soluções e abordagens interdisciplinares que contribuam para responder aos desafios atuais e emergentes da nutrição e da alimentação."
+      },
+      {
+        "title": "Inclusión y equidad",
+        "title_en": "Inclusion and equity",
+        "title_pt": "Inclusão e equidade",
+        "text": "Reconocemos la diversidad social, cultural, económica y epidemiológica de las poblaciones de las Américas, promoviendo oportunidades de participación, colaboración y desarrollo científico en condiciones de equidad.",
+        "text_en": "We recognize the social, cultural, economic and epidemiological diversity of the populations of the Americas, promoting opportunities for participation, collaboration and scientific development on equitable terms.",
+        "text_pt": "Reconhecemos a diversidade social, cultural, econômica e epidemiológica das populações das Américas, promovendo oportunidades de participação, colaboração e desenvolvimento científico em condições de equidade."
+      },
+      {
+        "title": "Compromiso con la salud pública",
+        "title_en": "Commitment to public health",
+        "title_pt": "Compromisso com a saúde pública",
+        "text": "Orientamos nuestras acciones a contribuir a la prevención de las diferentes formas de malnutrición, la promoción de una alimentación saludable y sostenible y la mejora de la salud y el bienestar de las poblaciones a lo largo del curso de vida.",
+        "text_en": "We direct our actions toward preventing all forms of malnutrition, promoting healthy and sustainable diets and improving the health and well-being of populations throughout the life course.",
+        "text_pt": "Orientamos nossas ações para contribuir com a prevenção das diferentes formas de má nutrição, a promoção de uma alimentação saudável e sustentável e a melhoria da saúde e do bem-estar das populações ao longo do curso da vida."
+      }
+    ]
+  },
   "board": {
     "eyebrow": "Gobernanza",
     "eyebrow_en": "Governance",

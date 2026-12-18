@@ -70,6 +70,22 @@ export const aboutCollection: Collection = {
         },
       ],
     },
+    {
+      type: "object",
+      name: "principles",
+      label: "Nuestros valores",
+      fields: [
+        ...text("title", "Título"),
+        {
+          type: "object",
+          name: "items",
+          label: "Valores",
+          list: true,
+          ui: { itemProps: (item) => ({ label: item?.title || "Valor" }) },
+          fields: [...text("title", "Título"), ...longText("text", "Descripción")],
+        },
+      ],
+    },
     teamObject("board", "Junta directiva", text("eyebrow", "Antetítulo")),
     teamObject("committees", "Comités"),
     {
