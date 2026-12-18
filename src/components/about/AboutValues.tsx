@@ -1,6 +1,7 @@
 import { useTina, tinaField } from "tinacms/dist/react";
 import { tField, localizeHref } from "../../utils/i18n";
 import { mediaUrl } from "../../utils/mediaUrl";
+import { paragraphs } from "../../utils/format";
 import { revealDelay, type TinaSectionProps } from "../../lib/tinaProps";
 
 export default function AboutValues({ query, variables, data: initialData, locale }: TinaSectionProps) {
@@ -30,14 +31,11 @@ export default function AboutValues({ query, variables, data: initialData, local
                   <img src={mediaUrl(item.icon)} alt="" loading="lazy" className="block h-16 w-16 rounded-full bg-surface-sunken p-4 md:h-[84px] md:w-[84px] md:p-5" data-tina-field={tinaField(item, "icon")} />
                 )}
                 <h3 className="mt-8 text-subtitle-lg" data-tina-field={tinaField(item, "title")}>{tField(item, "title", locale)}</h3>
-                <p className="mt-3.5 text-body-base leading-relaxed text-content-muted [text-wrap:pretty]" data-tina-field={tinaField(item, "text")}>
-                  {tField(item, "text", locale)}
-                </p>
-                {item.link?.label && (
-                  <a href={localizeHref(item.link.url, locale)} className="link-arrow mt-auto hidden self-start pt-7 text-body-md md:inline-flex" data-tina-field={tinaField(item.link, "label")}>
-                    {tField(item.link, "label", locale)}
-                  </a>
-                )}
+                <div className="mt-3.5 space-y-3 text-body-base leading-relaxed text-content-muted [text-wrap:pretty]" data-tina-field={tinaField(item, "text")}>
+                  {paragraphs(tField(item, "text", locale)).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

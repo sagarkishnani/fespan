@@ -65,8 +65,7 @@ export const aboutCollection: Collection = {
           fields: [
             { name: "icon", label: "Ícono", type: "image" },
             ...text("title", "Título"),
-            ...longText("text", "Texto"),
-            linkObject("link", "Enlace"),
+            ...longText("text", "Texto (separa párrafos con una línea en blanco)"),
           ],
         },
       ],

@@ -45,45 +45,27 @@
         "title": "Misión",
         "title_en": "Mission",
         "title_pt": "Missão",
-        "text": "Promover el avance de la ciencia nutricional en las Américas mediante la cooperación, la educación y la investigación.",
-        "text_en": "To advance nutrition science across the Americas through cooperation, education and research.",
-        "text_pt": "Promover o avanço da ciência da nutrição nas Américas por meio da cooperação, da educação e da pesquisa.",
-        "link": {
-          "label": "Conoce más",
-          "label_en": "Learn more",
-          "label_pt": "Saiba mais",
-          "url": "/actividades"
-        }
+        "text": "Promover, fortalecer y articular la cooperación científica, académica y profesional entre las sociedades y organizaciones de nutrición de las Américas y el Caribe, impulsando la generación, difusión e intercambio de conocimiento científico, la investigación, la innovación y la formación continua de los profesionales vinculados a la nutrición y la alimentación.\n\nAsimismo, contribuir al desarrollo de posicionamientos técnicos, recomendaciones y propuestas sustentados en la mejor evidencia científica disponible, fomentando el diálogo interdisciplinario, la colaboración regional y la participación en iniciativas que favorezcan la salud pública, la seguridad alimentaria y nutricional y el bienestar de las poblaciones de las Américas y el Caribe.",
+        "text_en": "To promote, strengthen and coordinate scientific, academic and professional cooperation among the nutrition societies and organizations of the Americas and the Caribbean, fostering the generation, dissemination and exchange of scientific knowledge, research, innovation and the continuing education of professionals in nutrition and food.\n\nWe also contribute to the development of technical positions, recommendations and proposals grounded in the best available scientific evidence, encouraging interdisciplinary dialogue, regional collaboration and participation in initiatives that advance public health, food and nutrition security and the well-being of the populations of the Americas and the Caribbean.",
+        "text_pt": "Promover, fortalecer e articular a cooperação científica, acadêmica e profissional entre as sociedades e organizações de nutrição das Américas e do Caribe, impulsionando a geração, a difusão e o intercâmbio de conhecimento científico, a pesquisa, a inovação e a formação continuada dos profissionais ligados à nutrição e à alimentação.\n\nAlém disso, contribuir para o desenvolvimento de posicionamentos técnicos, recomendações e propostas fundamentados nas melhores evidências científicas disponíveis, fomentando o diálogo interdisciplinar, a colaboração regional e a participação em iniciativas que favoreçam a saúde pública, a segurança alimentar e nutricional e o bem-estar das populações das Américas e do Caribe."
       },
       {
         "icon": "/images/iconos/vision.svg",
         "title": "Visión",
         "title_en": "Vision",
         "title_pt": "Visão",
-        "text": "Ser la red líder que impulsa el conocimiento y las políticas nutricionales para una región más saludable.",
-        "text_en": "To be the leading network driving nutrition knowledge and policy for a healthier region.",
-        "text_pt": "Ser a rede líder que impulsiona o conhecimento e as políticas de nutrição para uma região mais saudável.",
-        "link": {
-          "label": "Conoce más",
-          "label_en": "Learn more",
-          "label_pt": "Saiba mais",
-          "url": "/conocimiento"
-        }
+        "text": "Ser una organización científica de referencia en el ámbito de la nutrición en las Américas y el Caribe, reconocida por su liderazgo, excelencia académica y contribución al desarrollo del conocimiento científico, la innovación, la cooperación regional y la formulación de políticas públicas basadas en evidencia, orientadas a mejorar la salud y la calidad de vida de las poblaciones a lo largo del curso de vida.",
+        "text_en": "To be a leading scientific organization in the field of nutrition in the Americas and the Caribbean, recognized for its leadership, academic excellence and contribution to the development of scientific knowledge, innovation, regional cooperation and evidence-based public policy aimed at improving the health and quality of life of populations throughout the life course.",
+        "text_pt": "Ser uma organização científica de referência no campo da nutrição nas Américas e no Caribe, reconhecida por sua liderança, excelência acadêmica e contribuição para o desenvolvimento do conhecimento científico, da inovação, da cooperação regional e da formulação de políticas públicas baseadas em evidências, orientadas a melhorar a saúde e a qualidade de vida das populações ao longo do curso da vida."
       },
       {
         "icon": "/images/iconos/valores.svg",
         "title": "Valores",
         "title_en": "Values",
         "title_pt": "Valores",
-        "text": "Excelencia científica | Colaboración | Ética | Compromiso social | Innovación",
-        "text_en": "Scientific excellence | Collaboration | Ethics | Social commitment | Innovation",
-        "text_pt": "Excelência científica | Colaboração | Ética | Compromisso social | Inovação",
-        "link": {
-          "label": "Conoce más",
-          "label_en": "Learn more",
-          "label_pt": "Saiba mais",
-          "url": "/miembros"
-        }
+        "text": "Excelencia científica · Cooperación y solidaridad regional · Integridad y ética · Innovación y pensamiento crítico · Inclusión y equidad · Compromiso con la salud pública",
+        "text_en": "Scientific excellence · Regional cooperation and solidarity · Integrity and ethics · Innovation and critical thinking · Inclusion and equity · Commitment to public health",
+        "text_pt": "Excelência científica · Cooperação e solidariedade regional · Integridade e ética · Inovação e pensamento crítico · Inclusão e equidade · Compromisso com a saúde pública"
       }
     ]
   },
