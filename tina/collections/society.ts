@@ -26,6 +26,7 @@ export const societyCollection: Collection = {
     },
     ...text("city", "Ciudad, país"),
     { name: "url", label: "Sitio web", type: "string" },
+    { name: "logo", label: "Logo", type: "image" },
     { name: "order", label: "Orden", type: "number" },
   ],
 };
