@@ -35,3 +35,15 @@ export function hostOf(url: string | null | undefined): string {
 export function twoDigitOrdinal(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
+
+const HONORIFICS = new Set(["dr", "dra", "lic", "mg", "mgtr", "msc", "phd", "prof"]);
+
+export function initials(fullName: string | null | undefined): string {
+  const words = (fullName || "")
+    .split(/\s+/)
+    .filter((word) => word && !HONORIFICS.has(word.replace(/\./g, "").toLowerCase()));
+  if (words.length === 0) return "";
+  const first = words[0][0];
+  const last = words.length > 1 ? words[words.length - 1][0] : "";
+  return `${first}${last}`.toUpperCase();
+}

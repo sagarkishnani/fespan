@@ -1,7 +1,7 @@
 import type { Collection, TinaField } from "tinacms";
 import { text, longText, linkObject, seoObject, heroObject, singleDocument } from "./shared";
 
-function teamObject(name: string, label: string, extra: TinaField[] = []): TinaField {
+function teamObject(name: string, label: string, extra: TinaField[] = [], affiliation: TinaField[] = []): TinaField {
   return {
     type: "object",
     name,
@@ -17,7 +17,8 @@ function teamObject(name: string, label: string, extra: TinaField[] = []): TinaF
         ui: { itemProps: (item) => ({ label: item?.role || "Integrante" }) },
         fields: [
           ...text("role", "Cargo"),
-          { name: "name", label: "Nombre y país", type: "string" },
+          { name: "name", label: "Nombre", type: "string" },
+          ...affiliation,
           { name: "photo", label: "Foto", type: "image" },
           { name: "linkedin", label: "URL de LinkedIn", type: "string" },
         ],
@@ -86,7 +87,7 @@ export const aboutCollection: Collection = {
         },
       ],
     },
-    teamObject("board", "Junta directiva", text("eyebrow", "Antetítulo")),
+    teamObject("board", "Junta directiva", text("eyebrow", "Antetítulo"), text("affiliation", "Sociedad de procedencia")),
     teamObject("committees", "Comités"),
     {
       type: "object",
