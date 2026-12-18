@@ -22,7 +22,7 @@ Sale de la misma reunión que la SPEC 12. Se separó porque toca otras áreas: l
    - Bolivia queda sin logo: está pendiente.
 3. **ASN como sociedad miembro.**
    - Nuevo `src/content/societies/american-society-for-nutrition.json` con `countryCode: "us"`, `order: 5`.
-   - `us` se suma a `SOCIETY_COUNTRIES`, a `src/data/america-map.json` (silueta), a `src/data/countryPins.ts` (pin), a `public/images/miembros/` (bandera `bandera-us.png`) y a `translateTerm` (Estados Unidos / United States / Estados Unidos).
+   - `us` se suma a `SOCIETY_COUNTRIES`, a `src/data/america-map.json` (silueta), a `src/data/countryPins.ts` (pin) y a `translateTerm` (Estados Unidos / United States / Estados Unidos).
 4. **Logos en `/miembros`.**
    - Cada fila del directorio muestra el logo a la derecha, en una caja `bg-surface` de 40×96 px (`object-contain`), desde `md`. Por debajo de `md` no va en la fila, por espacio.
    - La tarjeta de la sociedad seleccionada (`SocietyCard`) muestra el logo arriba del país, en una caja `bg-surface` de 48 px de alto y radio de 12.
@@ -125,7 +125,6 @@ Las URLs quedan vacías hasta que el cliente las confirme.
 | Archivo | Cambio |
 |---|---|
 | `public/images/miembros/logos/{san,sban,sochinut,asn}.png` | Nuevos |
-| `public/images/miembros/bandera-us.png` | Nuevo |
 | `tina/collections/society.ts` | `us` y `logo` |
 | `tina/collections/home.ts`, `tina/collections/about.ts` | `allies` pasa de `about` a `home` |
 | `src/content/societies/*.json` | `logo`; archivo nuevo de la ASN |
@@ -142,7 +141,7 @@ Las URLs quedan vacías hasta que el cliente las confirme.
 
 1. **Logos en el schema.** Agregar `logo` a `society`, copiar los 4 PNG a `public/images/miembros/logos/`, cargar el `logo` de Argentina, Brasil y Chile, y correr `tinacms build`. El sitio sigue igual porque nadie lee el campo todavía.
 2. **Logos en `/miembros`.** Sumar `logo` a `SocietyModel` y a `miembros.astro`, y mostrarlo en las filas (desde `md`) y en `SocietyCard`. Verificar a 390 y 1440 px.
-3. **Estados Unidos en el mapa.** Agregar `us` a `SOCIETY_COUNTRIES`, a `translateTerm`, su silueta en `america-map.json` (misma proyección que el resto), su pin y su bandera. Verificar que el mapa no se desplace.
+3. **Estados Unidos en el mapa.** Agregar `us` a `SOCIETY_COUNTRIES`, a `translateTerm`, su silueta en `america-map.json` (misma proyección que el resto) y su pin. Verificar que el mapa no se desplace.
 4. **ASN.** Crear el JSON de la sociedad. Verificar que aparece en la lista, en el filtro de país y resaltada en el mapa.
 5. **Extraer la franja.** Mover `AllyTile` y el marquee a `shared/AllyMarquee.tsx`; `AboutTransparency` lo usa igual que hoy. Sin cambios visibles.
 6. **Mover las alianzas a la Home.** Agregar `allies` a `home` (schema y contenido con los 5 nombres), crear `HomeAllies.tsx` y montarlo al final de `index.astro`. Quitar `allies` de `about` (schema, contenido y `AboutTransparency`). Correr `tinacms build` y `npm run build`.
@@ -173,6 +172,9 @@ Las URLs quedan vacías hasta que el cliente las confirme.
 - **Sí:** logos de sociedades en PNG, sin convertir a WebP. Pesan menos de 60 KB y necesitan transparencia.
 - **Sí:** el logo en la fila del directorio solo desde `md`. A 390 px la fila no tiene espacio sin cortar el nombre.
 - **Sí:** extraer `AllyMarquee` a `shared/` en vez de copiarlo.
+- **Sí:** calcar la silueta de EE. UU. de `mapa-america.webp` con un script local (watershed sobre las fronteras del mapa base, contorno simplificado). La fuente de las otras siluetas no está en el repo, y así calza exacto con la imagen de fondo. El *panhandle* de Alaska queda fuera: en el mapa son casi solo líneas.
+- **No:** descargar Natural Earth. Pedía bajar un archivo externo y ajustar la proyección a mano.
+- **No:** `bandera-us.png`. Las banderas de `public/images/miembros/` no se usan en ningún archivo de `src/`.
 - **No:** agrupar las alianzas por tipo como en el Word. Con 5 ítems, una sola franja alcanza.
 - **Definición rápida:** esta spec se escribió completa sin preguntas ni confirmación por sección, a pedido del usuario ("también guarda la 13"). Los nombres de archivo, las posiciones y los textos de la franja los asumió Claude.
 
