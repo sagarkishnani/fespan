@@ -7,9 +7,9 @@
     "subtitle_en": "A Pan American network advancing nutrition science and the health of our populations.",
     "subtitle_pt": "Uma rede pan-americana que impulsiona a ciência da nutrição e a saúde de nossas populações.",
     "image": "/images/nosotros/hero.webp",
-    "imageAlt": "Frutas y vegetales",
-    "imageAlt_en": "Fruits and vegetables",
-    "imageAlt_pt": "Frutas e vegetais",
+    "imageAlt": "Integrantes de FESPAN reunidos en una mesa con banderas de las Américas",
+    "imageAlt_en": "FESPAN members meeting at a table with flags of the Americas",
+    "imageAlt_pt": "Integrantes da FESPAN reunidos em uma mesa com bandeiras das Américas",
     "buttonLabel": "Conoce más",
     "buttonLabel_en": "Learn more",
     "buttonLabel_pt": "Saiba mais"
@@ -27,7 +27,7 @@
       "label_pt": "Saiba mais",
       "url": "/actividades"
     },
-    "image": "/images/nosotros/frutas.webp"
+    "image": "/images/nosotros/futuro-saludable.webp"
   },
   "values": {
     "title": "Misión, visión y valores",
