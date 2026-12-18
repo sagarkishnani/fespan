@@ -1,13 +1,13 @@
 import type { Collection, TinaField } from "tinacms";
 import { text, longText, linkObject, seoObject, heroObject, singleDocument } from "./shared";
 
-function teamObject(name: string, label: string, extra: TinaField[] = [], affiliation: TinaField[] = []): TinaField {
+function boardObject(): TinaField {
   return {
     type: "object",
-    name,
-    label,
+    name: "board",
+    label: "Junta directiva",
     fields: [
-      ...extra,
+      ...text("eyebrow", "Antetítulo"),
       ...text("title", "Título"),
       {
         type: "object",
@@ -18,9 +18,36 @@ function teamObject(name: string, label: string, extra: TinaField[] = [], affili
         fields: [
           ...text("role", "Cargo"),
           { name: "name", label: "Nombre", type: "string" },
-          ...affiliation,
+          ...text("affiliation", "Sociedad de procedencia"),
           { name: "photo", label: "Foto", type: "image" },
           { name: "linkedin", label: "URL de LinkedIn", type: "string" },
+        ],
+      },
+    ],
+  };
+}
+
+function committeesObject(): TinaField {
+  return {
+    type: "object",
+    name: "committees",
+    label: "Gobernanza y comités",
+    fields: [
+      ...text("title", "Título"),
+      ...longText("intro", "Introducción (separa párrafos con una línea en blanco)"),
+      {
+        type: "object",
+        name: "items",
+        label: "Comités",
+        list: true,
+        ui: { itemProps: (item) => ({ label: item?.name || "Comité" }) },
+        fields: [
+          ...text("shortTitle", "Título corto"),
+          ...text("name", "Nombre del comité"),
+          ...text("motto", "Lema"),
+          ...longText("description", "Descripción"),
+          { name: "image", label: "Imagen", type: "image" },
+          ...text("imageAlt", "Texto alternativo de la imagen"),
         ],
       },
     ],
@@ -87,8 +114,8 @@ export const aboutCollection: Collection = {
         },
       ],
     },
-    teamObject("board", "Junta directiva", text("eyebrow", "Antetítulo"), text("affiliation", "Sociedad de procedencia")),
-    teamObject("committees", "Comités"),
+    boardObject(),
+    committeesObject(),
     {
       type: "object",
       name: "documents",

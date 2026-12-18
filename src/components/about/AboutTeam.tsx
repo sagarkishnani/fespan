@@ -7,10 +7,6 @@ import Carousel from "../shared/Carousel";
 import { t } from "../../i18n/ui";
 import { revealDelay, type TinaSectionProps } from "../../lib/tinaProps";
 
-interface Props extends TinaSectionProps {
-  group: "board" | "committees";
-}
-
 function MemberPlaceholder({ name, role }: { name: string | null | undefined; role: string }) {
   const memberInitials = initials(name);
   return (
@@ -52,23 +48,22 @@ function MemberCard({ member, locale }: { member: any; locale: TinaSectionProps[
   );
 }
 
-export default function AboutTeam({ query, variables, data: initialData, locale, group }: Props) {
+export default function AboutTeam({ query, variables, data: initialData, locale }: TinaSectionProps) {
   const { data } = useTina({ query, variables, data: initialData });
-  const team = data?.about?.[group];
+  const team = data?.about?.board;
   if (!team) return <div hidden />;
   const members = (team.members || []).filter(Boolean);
-  const isBoard = group === "board";
 
   return (
-    <section className={`container-xl ${isBoard ? "pt-16 md:pt-20 lg:pt-[130px]" : "pb-16 pt-14 md:pb-20 md:pt-20 lg:pb-[130px] lg:pt-[110px]"}`}>
-      {isBoard && team.eyebrow && (
+    <section className="container-xl pt-16 md:pt-20 lg:pt-[130px]">
+      {team.eyebrow && (
         <p data-reveal className="eyebrow" data-tina-field={tinaField(team, "eyebrow")}>{tField(team, "eyebrow", locale)}</p>
       )}
       <h2 data-reveal style={revealDelay(100)} className="mb-12 text-heading-xl" data-tina-field={tinaField(team, "title")}>
         {tField(team, "title", locale)}
       </h2>
       <div data-reveal>
-        <Carousel label={t(isBoard ? "about.board.carousel" : "about.committees.carousel", locale)} slideClassName="w-[260px]" gridClassName="lg:grid-cols-4 lg:gap-5">
+        <Carousel label={t("about.board.carousel", locale)} slideClassName="w-[260px]" gridClassName="lg:grid-cols-4 lg:gap-5">
           {members.map((member: any, i: number) => (
             <MemberCard key={i} member={member} locale={locale} />
           ))}

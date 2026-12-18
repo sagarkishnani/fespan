@@ -5,6 +5,7 @@ import AboutIntro from "../components/about/AboutIntro";
 import AboutValues from "../components/about/AboutValues";
 import AboutPrinciples from "../components/about/AboutPrinciples";
 import AboutTeam from "../components/about/AboutTeam";
+import AboutCommittees from "../components/about/AboutCommittees";
 import AboutTransparency from "../components/about/AboutTransparency";
 import client from "../../tina/__generated__/client";
 import { pageLocale, seoOf } from "../lib/pageLocale";
@@ -20,7 +21,7 @@ const seo = seoOf(data.about.seo, locale);
   <AboutIntro {...sectionProps} client:tina />
   <AboutValues {...sectionProps} client:tina />
   <AboutPrinciples {...sectionProps} client:tina />
-  <AboutTeam {...sectionProps} group="board" client:visible />
-  <AboutTeam {...sectionProps} group="committees" client:visible />
+  <AboutTeam {...sectionProps} client:visible />
+  <AboutCommittees {...sectionProps} client:visible />
   <AboutTransparency {...sectionProps} client:tina />
 </BaseLayout>
