@@ -7,6 +7,7 @@ import { pageLocale, seoOf } from "../lib/pageLocale";
 import { nodesOf, sortByOrder } from "../lib/viewModels";
 import { tField } from "../utils/i18n";
 import { hostOf } from "../utils/format";
+import { mediaUrl } from "../utils/mediaUrl";
 import { translateTerm } from "../i18n/ui";
 import { SOCIETY_COUNTRIES } from "../../tina/collections/society";
 
@@ -21,6 +22,7 @@ const societies: SocietyModel[] = sortByOrder(nodesOf(societyResult.data.society
   country: countryName(society.countryCode),
   countryCode: society.countryCode,
   url: society.url || "",
+  logo: mediaUrl(society.logo),
   site: hostOf(society.url),
 }));
 const seo = seoOf(data.membersPage.seo, locale);

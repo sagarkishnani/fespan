@@ -13,6 +13,7 @@ export interface SocietyModel {
   country: string;
   countryCode: string;
   url: string;
+  logo: string;
   site: string;
 }
 
@@ -22,6 +23,8 @@ interface Props {
   mapImage: string;
   children?: ReactNode;
 }
+
+const ROW_LOGO_CLASSES = "h-10 w-24 rounded-lg p-1.5 max-md:hidden";
 
 const rowClasses = "flex min-h-16 rounded-xl px-4 py-3.5 transition-colors duration-300 md:rounded-[18px] md:py-4 md:pl-6 md:pr-4";
 
@@ -38,9 +41,19 @@ function SocietyName({ society, active }: { society: SocietyModel; active: boole
   );
 }
 
+function SocietyLogo({ society, className }: { society: SocietyModel; className: string }) {
+  if (!society.logo) return null;
+  return (
+    <span className={`flex shrink-0 items-center justify-center bg-surface ${className}`}>
+      <img src={society.logo} alt="" loading="lazy" className="block max-h-full max-w-full object-contain" />
+    </span>
+  );
+}
+
 function SocietyCard({ society, locale }: { society: SocietyModel; locale: Locale }) {
   return (
     <div className="mt-3 flex animate-fade-up flex-col gap-1.5 rounded-[20px] bg-accent p-5 text-white">
+      <SocietyLogo society={society} className="mb-2 h-12 self-start rounded-xl px-3 py-2" />
       <span className="text-overline uppercase text-brand-primary-pale">{society.country}</span>
       <span className="text-subtitle-xs font-medium">{society.name}</span>
       <span className="text-body-sm text-white/85">{society.city}</span>
@@ -134,6 +147,7 @@ export default function MembersDirectory({ societies, locale, mapImage, children
                       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                         <SocietyName society={society} active={active} />
                       </span>
+                      <SocietyLogo society={society} className={ROW_LOGO_CLASSES} />
                       <span
                         aria-hidden="true"
                         className={`h-3 w-3 shrink-0 rounded-full border-2 border-brand-primary ${active ? "bg-brand-primary-light" : "bg-surface"}`}
@@ -152,10 +166,13 @@ export default function MembersDirectory({ societies, locale, mapImage, children
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setHovered(society.countryCode)}
                     onBlur={() => setHovered(null)}
-                    className={`${rowClasses} flex-col gap-0.5 ${rowBackground(active)}`}
+                    className={`${rowClasses} items-center gap-4 ${rowBackground(active)}`}
                   >
-                    <SocietyName society={society} active={active} />
-                    {society.site && <span className="mt-0.5 text-caption-sm text-brand-primary">{society.site}</span>}
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <SocietyName society={society} active={active} />
+                      {society.site && <span className="mt-0.5 text-caption-sm text-brand-primary">{society.site}</span>}
+                    </span>
+                    <SocietyLogo society={society} className={ROW_LOGO_CLASSES} />
                   </Tag>
                 </li>
               );
