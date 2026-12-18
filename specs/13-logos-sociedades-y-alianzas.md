@@ -1,6 +1,6 @@
 # SPEC 13 — Logos de sociedades miembro y alianzas en la Home
 
-> **Estado:** Draft
+> **Estado:** Aprobado
 > **Depende de:** SPEC 06, SPEC 12
 > **Fecha:** 2026-12-17
 > **Objetivo:** mostrar los logos de las sociedades miembro en `/miembros`, sumar la ASN (Estados Unidos) como sociedad y mover la franja de alianzas al final de la Home con las instituciones acordadas el 17-12-2026.
