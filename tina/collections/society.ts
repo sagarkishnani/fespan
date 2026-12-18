@@ -6,6 +6,7 @@ export const SOCIETY_COUNTRIES = [
   { value: "bo", label: "Bolivia" },
   { value: "br", label: "Brasil" },
   { value: "cl", label: "Chile" },
+  { value: "us", label: "Estados Unidos" },
 ];
 
 export const societyCollection: Collection = {

@@ -3,4 +3,5 @@ export const COUNTRY_PINS: Record<string, { x: number; y: number }> = {
   bo: { x: 302, y: 341 },
   br: { x: 348, y: 361 },
   cl: { x: 299, y: 385 },
+  us: { x: 229, y: 208 },
 };

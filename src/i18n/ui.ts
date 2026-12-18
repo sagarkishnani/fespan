@@ -223,6 +223,7 @@ const TERMS: Record<string, { en: string; pt: string }> = {
   "Bolivia": { en: "Bolivia", pt: "Bolívia" },
   "Brasil": { en: "Brazil", pt: "Brasil" },
   "Chile": { en: "Chile", pt: "Chile" },
+  "Estados Unidos": { en: "United States", pt: "Estados Unidos" },
 };
 
 export function translateTerm(term: string, locale: Locale): string {
