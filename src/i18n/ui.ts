@@ -62,6 +62,8 @@ const ES = {
   "home.activities.carousel": "Actividades destacadas",
   "about.board.carousel": "Junta directiva",
   "about.committees.carousel": "Comités",
+  "about.committees.open": "Ver detalle del comité",
+  "about.committees.close": "Cerrar",
 };
 
 type UIKey = keyof typeof ES;
@@ -129,6 +131,8 @@ const EN: UITable = {
   "home.activities.carousel": "Featured activities",
   "about.board.carousel": "Board of directors",
   "about.committees.carousel": "Committees",
+  "about.committees.open": "See committee details",
+  "about.committees.close": "Close",
 };
 
 const PT: UITable = {
@@ -193,6 +197,8 @@ const PT: UITable = {
   "home.activities.carousel": "Atividades em destaque",
   "about.board.carousel": "Diretoria",
   "about.committees.carousel": "Comitês",
+  "about.committees.open": "Ver detalhes do comitê",
+  "about.committees.close": "Fechar",
 };
 
 const UI: Record<Locale, UITable> = { es: ES, en: EN, pt: PT };
